@@ -21,8 +21,17 @@ section.wrap{padding:90px 0}h2{font-size:clamp(2.7rem,5vw,4.6rem);margin:18px 0 
 <a class="choice" href="#quote"><h3>Featured cabinet</h3><p>Get the tabletop build shown here with colors and a marquee you choose.</p></a>
 <a class="choice" href="#quote"><h3>Custom cabinet</h3><p>Tell me how much room you have, what you play, and where you want the controls.</p></a>
 <a class="choice" href="#quote"><h3>Gaming accessory</h3><p>Ask about a controller holder, a custom stand, or a fitted storage insert for your gear.</p></a></div></section></div>
-<section class="wrap split" id="quote"><div><div class="tag">Request a quote</div><h2>What do you<br> want to build?</h2><p>Tell me about your setup and I’ll reply with questions, pricing, and timing. You can attach photos in your email app.</p><a class="mail" href="mailto:Mr.rayskinner@gmail.com">Mr.rayskinner@gmail.com</a></div>
-<form><label>Project<select id="kind"><option>Featured cabinet</option><option>Custom cabinet</option><option>Gaming accessory</option></select></label><label>Console and controllers<input id="gear" required maxlength="120" placeholder="e.g. Switch OLED with Joy-Con"></label><label>Your idea<textarea id="idea" rows="4" required maxlength="650" placeholder="Colors, dimensions, artwork, or a problem you want to solve"></textarea></label><button class="btn">Open email draft</button><p role="status">Review and send the request in your email app.</p></form></section></main>
+<section class="wrap split" id="quote"><div><div class="tag">Request a quote</div><h2>What do you<br> want to build?</h2><p>Tell me about your setup and I’ll reply with questions, pricing, and timing. You can share photos when I reply.</p><a class="mail" href="mailto:Mr.rayskinner@gmail.com">Mr.rayskinner@gmail.com</a></div>
+<form action="https://formsubmit.co/Mr.rayskinner@gmail.com" method="post">
+<input type="hidden" name="_subject" value="New quote request | Cutting Edge Game Solutions">
+<input type="hidden" name="_next" value="https://blueprintninja.github.io/Portfolio/arcade/thanks.html">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" style="display:none">
+<label>Your name<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*"></label>
+<label>Email for my reply<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Project<select id="kind" name="Project"><option>Featured cabinet</option><option>Custom cabinet</option><option>Gaming accessory</option></select></label><label>Console and controllers<input id="gear" name="Hardware" required maxlength="120" placeholder="e.g. Switch OLED with Joy-Con"></label><label>Your idea<textarea id="idea" name="Message" rows="4" required maxlength="650" placeholder="Colors, dimensions, artwork, or a problem you want to solve"></textarea></label><p style="margin:0 0 22px">FormSubmit emails your details to Cutting Edge Game Solutions and keeps a copy for 30 days. <a style="text-decoration:underline" href="https://formsubmit.co/help" target="_blank" rel="noopener">Learn more</a></p>
+<button class="btn" type="submit">Send quote request</button>
+<p role="status"></p></form></section></main>
 <footer class="wrap"><span>Cutting Edge Game Solutions</span><a href="#top">Back to top</a></footer>
 <dialog aria-label="Cabinet photograph"><button aria-label="Close photograph">×</button><img alt=""></dialog>
 <script>
@@ -30,7 +39,13 @@ const dialog=document.querySelector('dialog'),kind=document.querySelector('#kind
 document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{const pic=dialog.querySelector('img');pic.src=b.firstChild.src;pic.alt=b.firstChild.alt;dialog.showModal()});
 dialog.onclick=()=>dialog.close();
 document.querySelectorAll('.choice').forEach((a,i)=>a.onclick=()=>kind.selectedIndex=i);
-document.querySelector('form').onsubmit=e=>{e.preventDefault();const enc=encodeURIComponent;location.href=document.querySelector('.mail').href+'?subject='+enc('Quote request - '+kind.value)+'&body='+enc('Hello,\n\nI’d like a quote for a '+kind.value.toLowerCase()+'.\n\nMy setup: '+document.querySelector('#gear').value+'\n\n'+document.querySelector('#idea').value);document.querySelector('[role=status]').textContent='Send the draft in your email app. If it didn’t open, email the details to Mr.rayskinner@gmail.com.'}
+const form=document.querySelector('form');
+form.addEventListener('submit',()=>{
+ form.querySelector('button').disabled=true;
+ form.querySelector('[role=status]').textContent='Sending your request… Complete any spam check that follows.';
+});
+window.addEventListener('pageshow',()=>{
+ form.querySelector('button').disabled=false;
+ form.querySelector('[role=status]').textContent='';
+});
 </script></body></html>
-
-
